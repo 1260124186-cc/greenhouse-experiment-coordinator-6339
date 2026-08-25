@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "name": "greenhouse-experiment-coordinator",
+  "summary": "面向温室研究团队的实验生命周期、观测趋势与风险提示后端服务。",
+  "project_type": "温室实验协同 API 服务",
+  "delivery_intro": "一款后端服务，处理温室实验创建、培养过程观测、风险提示确认与研究摘要导出。",
+  "user_roles": ["实验负责人", "温室技术员", "数据审核员"],
+  "entities": ["experiment", "protocol", "observation", "alert", "summary"],
+  "workflows": [
+    {"id":"create-start-experiment","name":"创建并启动实验","actor":"实验负责人","entry":"POST /experiments 和 POST /experiments/{id}/start","steps":["校验植物、培养批次与方案","保存草稿并创建运行计划"],"success":"实验进入 running 状态","failure":"无效方案或重复培养批次返回错误","verification":"创建后启动实验并读取状态"},
+    {"id":"observe-acknowledge-alert","name":"提交观测并确认提示","actor":"温室技术员","entry":"POST /experiments/{id}/observations 和 POST /alerts/{id}/acknowledge","steps":["校验运行状态与观测数值","保存观测、计算趋势并确认风险提示"],"success":"观测被保存且提示可确认","failure":"归档实验或无效观测被拒绝","verification":"提交下降健康分值观测并确认生成的提示"},
+    {"id":"review-close-export","name":"审核归档并导出摘要","actor":"数据审核员","entry":"GET /experiments/{id}/summary、POST /experiments/{id}/close、GET /exports/experiments","steps":["检查最低观测数与未确认提示","归档实验并导出结构化摘要"],"success":"实验进入 closed 且摘要可导出","failure":"观测不足或未确认提示阻止归档","verification":"补齐观测后归档并导出 closed 实验"}
+  ],
+  "module_plan": [
+    {"package":"internal/api","workflow_ids":["create-start-experiment","observe-acknowledge-alert","review-close-export"]},
+    {"package":"internal/service","workflow_ids":["create-start-experiment","observe-acknowledge-alert","review-close-export"]},
+    {"package":"internal/store","workflow_ids":["create-start-experiment","observe-acknowledge-alert","review-close-export"]},
+    {"package":"internal/domain","workflow_ids":["create-start-experiment","observe-acknowledge-alert","review-close-export"]}
+  ],
+  "interfaces": [
+    {"name":"experiment lifecycle API","workflow_ids":["create-start-experiment"]},
+    {"name":"observation and alert API","workflow_ids":["observe-acknowledge-alert"]},
+    {"name":"summary and export API","workflow_ids":["review-close-export"]}
+  ]
+}
