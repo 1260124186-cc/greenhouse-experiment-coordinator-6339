@@ -1,0 +1,42 @@
+{
+  "shape": "backend",
+  "service": {
+    "command": "PORT=18086 go run ./cmd/server",
+    "startup_timeout_seconds": 25,
+    "health": {
+      "url": "http://127.0.0.1:18086/healthz",
+      "method": "GET",
+      "status": 200,
+      "contains": "ok"
+    },
+    "api": {
+      "url": "http://127.0.0.1:18086/experiments",
+      "method": "GET",
+      "status": 200,
+      "contains": "experiments"
+    }
+  },
+  "workflow_checks": [
+    {
+      "workflow_id": "create-start-experiment",
+      "url": "http://127.0.0.1:18086/demo/workflow/create-start",
+      "method": "POST",
+      "status": 200,
+      "contains": "running"
+    },
+    {
+      "workflow_id": "observe-acknowledge-alert",
+      "url": "http://127.0.0.1:18086/demo/workflow/observe-alert",
+      "method": "POST",
+      "status": 200,
+      "contains": "acknowledged"
+    },
+    {
+      "workflow_id": "review-close-export",
+      "url": "http://127.0.0.1:18086/demo/workflow/review-close",
+      "method": "POST",
+      "status": 200,
+      "contains": "closed"
+    }
+  ]
+}
