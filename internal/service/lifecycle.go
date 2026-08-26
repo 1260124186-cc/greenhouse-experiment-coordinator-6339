@@ -7,9 +7,6 @@ import (
 )
 
 func (s *Service) Start(ctx context.Context, id string) (domain.Experiment, error) {
-	if err := s.store.ValidateInboundScope(ctx); err != nil {
-		return domain.Experiment{}, err
-	}
 	ctx = domain.WithPersistenceScope(ctx, "start-transition")
 	experiment, err := s.store.Get(ctx, id)
 	if err != nil {

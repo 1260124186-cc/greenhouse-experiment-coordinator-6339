@@ -48,10 +48,7 @@ func (s *Store) Get(ctx context.Context, id string) (domain.Experiment, error) {
 }
 
 func (s *Store) UpdateByID(ctx context.Context, id string, expectedRevision int, mutate func(*domain.Experiment) error) (domain.Experiment, error) {
-	if scope := domain.InboundScope(ctx); scope != "" {
-		return domain.Experiment{}, domain.Conflict("experiment transition scope is not valid for storage")
-	}
-	if scope := domain.PersistenceScope(ctx); scope != "" {
+	if domain.InboundScope(ctx) != "" && domain.PersistenceScope(ctx) == "" {
 		return domain.Experiment{}, domain.Conflict("experiment transition scope is not valid for storage")
 	}
 	if err := contextErr(ctx); err != nil {
