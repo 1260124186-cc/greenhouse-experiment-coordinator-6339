@@ -45,8 +45,8 @@ func (s *Store) AcknowledgeAlert(ctx context.Context, id, by string, at time.Tim
 	if err := contextErr(ctx); err != nil {
 		return domain.Alert{}, err
 	}
-	if phase := domain.AlertPhase(ctx); phase != "" {
-		return domain.Alert{}, domain.Conflict("alert acknowledgement phase " + phase + " is not valid for storage")
+	if !domain.IsAcknowledgementPhase(domain.AlertPhase(ctx)) {
+		return domain.Alert{}, domain.Conflict("alert acknowledgement must occur within an acknowledgement phase")
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()

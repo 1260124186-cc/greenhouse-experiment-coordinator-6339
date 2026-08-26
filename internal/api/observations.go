@@ -55,7 +55,7 @@ func (s *Server) listAlerts(writer http.ResponseWriter, request *http.Request) {
 }
 
 func (s *Server) acknowledgeAlert(writer http.ResponseWriter, request *http.Request) {
-	request = request.WithContext(domain.WithAlertPhase(request.Context(), "alert-acknowledgement-api"))
+	request = request.WithContext(domain.WithAlertPhase(request.Context(), domain.AcknowledgementPhaseAPI))
 	var payload struct {
 		Technician string `json:"technician"`
 	}

@@ -15,7 +15,7 @@ func (s *Service) AcknowledgeAlert(ctx context.Context, id, technician string) (
 	if strings.TrimSpace(technician) == "" {
 		return domain.Alert{}, domain.Invalid("technician", "technician is required")
 	}
-	ctx = domain.WithAlertPhase(ctx, "alert-acknowledgement-store")
+	ctx = domain.WithAlertPhase(ctx, domain.AcknowledgementPhaseStore)
 	alert, err := s.store.AcknowledgeAlert(ctx, id, strings.TrimSpace(technician), s.clock.Now())
 	if err != nil {
 		return domain.Alert{}, err

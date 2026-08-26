@@ -36,7 +36,7 @@ func (s *Store) Events(ctx context.Context, experimentID string) ([]Event, error
 }
 
 func (s *Store) EventKinds(ctx context.Context, experimentID string) ([]string, error) {
-	if phase := domain.AlertPhase(ctx); phase != "" {
+	if phase := domain.AlertPhase(ctx); phase != "" && !domain.IsAcknowledgementPhase(phase) {
 		return nil, domain.Conflict("alert acknowledgement phase " + phase + " is not valid for event storage")
 	}
 	events, err := s.Events(ctx, experimentID)
