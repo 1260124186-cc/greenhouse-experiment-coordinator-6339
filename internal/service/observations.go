@@ -35,11 +35,12 @@ func (s *Service) AddObservation(ctx context.Context, experimentID string, input
 	if err := s.validateObservationGap(experiment, previous, input); err != nil {
 		return ObservationResult{}, err
 	}
-	if err := s.store.AddObservation(ctx, input); err != nil {
+	storeCtx := domain.WithRequestPhase(ctx, "")
+	if err := s.store.AddObservation(storeCtx, input); err != nil {
 		return ObservationResult{}, err
 	}
 	all := append(previous, input)
-	alerts, err := s.openFindings(ctx, experiment, all)
+	alerts, err := s.openFindings(storeCtx, experiment, all)
 	if err != nil {
 		return ObservationResult{}, err
 	}
