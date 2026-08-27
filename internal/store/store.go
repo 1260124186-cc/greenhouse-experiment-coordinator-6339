@@ -35,9 +35,6 @@ func (s *Store) Create(ctx context.Context, experiment domain.Experiment) error 
 }
 
 func (s *Store) Get(ctx context.Context, id string) (domain.Experiment, error) {
-	if domain.DetailPhase(ctx) != "" {
-		return domain.Experiment{}, domain.Conflict("detail phase cannot read experiment storage")
-	}
 	if err := contextErr(ctx); err != nil {
 		return domain.Experiment{}, err
 	}

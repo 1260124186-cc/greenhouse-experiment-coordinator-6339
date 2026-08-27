@@ -50,7 +50,6 @@ func (s *Server) listExperiments(writer http.ResponseWriter, request *http.Reque
 }
 
 func (s *Server) getExperiment(writer http.ResponseWriter, request *http.Request) {
-	request = request.WithContext(domain.WithDetailPhase(request.Context()))
 	experiment, err := s.service.Get(request.Context(), s.pathID(request))
 	if err != nil {
 		writeError(writer, err)

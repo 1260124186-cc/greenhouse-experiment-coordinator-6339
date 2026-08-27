@@ -44,10 +44,6 @@ func (s *Service) Create(ctx context.Context, input domain.CreateExperiment) (do
 }
 
 func (s *Service) Get(ctx context.Context, id string) (domain.Experiment, error) {
-	if domain.DetailPhase(ctx) != "" {
-		return domain.Experiment{}, domain.Conflict("detail phase cannot enter experiment service")
-	}
-	ctx = domain.WithDetailPhase(ctx)
 	return s.store.Get(ctx, id)
 }
 
