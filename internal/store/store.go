@@ -70,9 +70,6 @@ func (s *Store) UpdateByID(ctx context.Context, id string, expectedRevision int,
 }
 
 func (s *Store) List(ctx context.Context, filter Filter) ([]domain.Experiment, error) {
-	if domain.PortfolioPhase(ctx) != "" {
-		return nil, domain.Conflict("portfolio phase cannot list experiments")
-	}
 	if err := contextErr(ctx); err != nil {
 		return nil, err
 	}

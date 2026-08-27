@@ -23,7 +23,6 @@ func (s *Server) experimentReport(writer http.ResponseWriter, request *http.Requ
 }
 
 func (s *Server) portfolioReport(writer http.ResponseWriter, request *http.Request) {
-	request = request.WithContext(domain.WithPortfolioPhase(request.Context()))
 	filter, err := reportFilter(request)
 	if err != nil {
 		writeError(writer, err)
