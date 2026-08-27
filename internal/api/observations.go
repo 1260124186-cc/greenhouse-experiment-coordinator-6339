@@ -46,7 +46,6 @@ func (s *Server) listObservations(writer http.ResponseWriter, request *http.Requ
 }
 
 func (s *Server) listAlerts(writer http.ResponseWriter, request *http.Request) {
-	request = request.WithContext(domain.WithAlertListPhase(request.Context()))
 	items, err := s.service.Alerts(request.Context(), s.pathID(request))
 	if err != nil {
 		writeError(writer, err)

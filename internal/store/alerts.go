@@ -27,9 +27,6 @@ func (s *Store) UpsertOpenAlert(ctx context.Context, alert domain.Alert) (domain
 }
 
 func (s *Store) Alerts(ctx context.Context, experimentID string) ([]domain.Alert, error) {
-	if domain.AlertListPhase(ctx) != "" {
-		return nil, domain.Conflict("alert list phase cannot read alert storage")
-	}
 	if err := contextErr(ctx); err != nil {
 		return nil, err
 	}
